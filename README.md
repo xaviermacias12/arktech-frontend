@@ -2,7 +2,7 @@
 
 Prueba técnica Front End. Aplicación web para administrar productos, inventario y ventas, con autenticación, control de roles, dashboard analítico y persistencia local simulando una API REST.
 
-🔗 **Demo:** [arktech-frontend-mu.vercel.app](arktech-frontend-mu.vercel.app)
+🔗 **Demo:** [https://arktech-frontend-mu.vercel.app)](https://arktech-frontend-mu.vercel.app)
 
 ## Tecnologías
 
