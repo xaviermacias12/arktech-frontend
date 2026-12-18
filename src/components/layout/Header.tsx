@@ -27,8 +27,10 @@ export function Header() {
 
   const logout = async () => {
     await authService.logout();
+    useRoleStore.getState().setSession(null);
     toast.success('Sesión cerrada');
     router.replace('/login');
+    router.refresh();
   };
 
   return (

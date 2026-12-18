@@ -65,7 +65,7 @@ export const authService = {
     await delay(100);
     if (typeof window !== 'undefined') {
       localStorage.removeItem(SESSION_KEY);
-      document.cookie = 'arktech_session=; path=/; max-age=0';
+      document.cookie = 'arktech_session=; path=/; max-age=0 ; SameSite=Lax';
     }
     return { data: null, status: 200, message: 'Sesión cerrada' };
   },

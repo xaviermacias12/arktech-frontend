@@ -5,15 +5,18 @@ const PUBLIC_PATHS = ['/login'];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
   if (PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p + '/'))) {
     return NextResponse.next();
   }
+
   const sessionCookie = req.cookies.get('arktech_session')?.value;
-  if (!sessionCookie) {
+  if (!sessionCookie || sessionCookie !== '1') {
     const url = req.nextUrl.clone();
     url.pathname = '/login';
     return NextResponse.redirect(url);
   }
+
   return NextResponse.next();
 }
 

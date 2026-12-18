@@ -1,8 +1,23 @@
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { authService } from '@/services/authService';
+import { useRoleStore } from '@/store/useRoleStore';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Header } from '@/components/layout/Header';
 import { MobileNav } from '@/components/layout/MobileNav';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const sync = useRoleStore((s) => s.sync);
+
+  useEffect(() => {
+    sync();
+    if (!authService.isAuthenticated()) {
+      router.replace('/login');
+    }
+  }, [router, sync]);
+
   return (
     <div className="flex h-screen overflow-hidden">
       <Sidebar />
