@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: ArkTech API (simulada)
+  version: 1.0.0
+paths:
+  /api/auth/login:
+    post:
+      summary: Iniciar sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Sesión }
+        '401': { description: Credenciales inválidas }
+  /api/auth/logout:
+    post:
+      summary: Cerrar sesión
+      responses:
+        '200': { description: OK }
+  /api/products:
+    get:
+      summary: Listar productos
+      responses:
+        '200': { description: Lista }
+    post:
+      summary: Crear producto (admin)
+      responses:
+        '201': { description: Creado }
+        '400': { description: Datos inválidos }
+  /api/products/{id}:
+    get:
+      summary: Consultar producto
+      responses:
+        '200': { description: OK }
+        '404': { description: No encontrado }
+    put:
+      summary: Actualizar producto (admin)
+      responses:
+        '200': { description: OK }
+    delete:
+      summary: Desactivar producto (admin)
+      responses:
+        '200': { description: OK }
+  /api/sales:
+    get:
+      summary: Historial de ventas
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Registrar venta
+      responses:
+        '201': { description: Venta creada }
+        '409': { description: Stock insuficiente }
+  /api/dashboard:
+    get:
+      summary: Estadísticas
+      responses:
+        '200': { description: OK }
